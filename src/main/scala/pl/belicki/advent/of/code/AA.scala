@@ -6,22 +6,36 @@ import scala.util.Using
 
 object AA extends App {
 
-  val input = new File("inputs/01.txt")
-  val outputs = new File("outputs/01.txt")
+  val input = new File("inputs/01/input.txt")
 
 
-  val result = Using.resource(Source.fromFile(input))(
+  val listWithNumbersOfOccurence = Using.resource(Source.fromFile(input))(
       _
         .getLines()
         .toList
     )
     .groupMapReduce(identity)(_ => 1)(_ + _)
     .toList
-    .sortBy(_._2)(Ordering[Int].reverse)
+
+  // first part
+  val firstPart = new File("outputs/01/1.txt")
+
+  val topThree = listWithNumbersOfOccurence.sortBy(_._2)(Ordering[Int].reverse)
     .take(3)
     .map(_._1.toInt)
     .product
 
-  Using.resource(new FileOutputStream(outputs))(_.write(result.toString.getBytes("UTF8")))
+  Using.resource(new FileOutputStream(firstPart))(_.write(topThree.toString.getBytes("UTF8")))
+
+
+  // second part
+  val secondPart = new File("outputs/01/2.txt")
+
+  val leastThree = listWithNumbersOfOccurence.sortBy(_._2)
+    .take(3)
+    .map(_._1.toInt)
+    .product
+
+  Using.resource(new FileOutputStream(secondPart))(_.write(leastThree.toString.getBytes("UTF8")))
 
 }
