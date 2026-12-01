@@ -6,8 +6,8 @@ import scala.util.Using
 
 object AA extends App {
 
-  val input = new File("inputs/1.txt")
-  val outputs = new File("outputs/1.txt")
+  val input = new File("inputs/01.txt")
+  val outputs = new File("outputs/01.txt")
 
 
   val result = Using.resource(Source.fromFile(input))(
