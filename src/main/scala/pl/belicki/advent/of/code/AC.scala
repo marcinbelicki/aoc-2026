@@ -53,11 +53,11 @@ object AC extends App {
         pos = Pos(x, y)
 //        if pos != originalPos
         if isInside(pos) && get(pos)
-        x1 = (originalPos.x + pos.x + 1 + originalPos.y - pos.y)
-        y1 = (originalPos.y + pos.y + 1 + pos.x - originalPos.x)
-        x2 = (originalPos.x + pos.x + 1 + pos.y - originalPos.y)
-        y2 = (originalPos.y + pos.y + 1 + originalPos.x - pos.x)
-        if (List(x1, y1, x2, y2).forall(coor => coor >= 0 && (coor % 2) == 1))
+        x1 = originalPos.x + pos.x + originalPos.y - pos.y
+        y1 = originalPos.y + pos.y + pos.x - originalPos.x
+        x2 = originalPos.x + pos.x + pos.y - originalPos.y
+        y2 = originalPos.y + pos.y + originalPos.x - pos.x
+        if List(x1, y1, x2, y2).forall(coor => coor >= 0 && (coor % 2) == 0)
         pos1 = Pos(x1 / 2, y1/ 2)
         pos2 = Pos(x2 / 2, y2 / 2)
 
