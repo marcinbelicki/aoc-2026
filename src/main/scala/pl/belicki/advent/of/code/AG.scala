@@ -112,10 +112,10 @@ object AG extends App {
     val equation = equationMap(position).head
 
     def solveRecursively(equation: Equation, foundEquations: Set[Int]): Complex = {
-      println(equation)
       val searchedVars = equation.components.keySet - position
       if (searchedVars.isEmpty) return equation.constant / equation.components(position)
       val equations = searchedVars.flatMap(equationMap).filterNot(a => foundEquations.contains(a.index)).filter(_.components.keySet.forall(i => searchedVars(i) || equationMap(i).sizeIs >= 2))
+
       val newEquation = equations.foldLeft(equation) {
         case (equation1, equation2) =>
           val commonComponent = equation1.components.keySet.intersect(equation2.components.keySet).head
@@ -140,8 +140,8 @@ object AG extends App {
   // 1
   Using.resource(new FileOutputStream("outputs/07/1.txt"))(_.write(tryToSolve("SHOVEL").toString.getBytes("UTF8")))
 
-   2
-//  Using.resource(new FileOutputStream("outputs/07/2.txt"))(_.write(tryToSolve("X").toString.getBytes("UTF8")))
+  // 2
+  Using.resource(new FileOutputStream("outputs/07/2.txt"))(_.write(tryToSolve("X").toString.getBytes("UTF8")))
 
 }
 
