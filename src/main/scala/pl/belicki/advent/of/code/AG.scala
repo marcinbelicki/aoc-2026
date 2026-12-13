@@ -2,8 +2,6 @@ package pl.belicki.advent.of.code
 
 
 import java.io.FileOutputStream
-import java.time.Duration
-import java.time.temporal.ChronoUnit
 import scala.io.Source
 import scala.util.Using
 
